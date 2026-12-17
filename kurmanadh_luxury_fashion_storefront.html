@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KURMANADH | Kurmanadh Enterprises Private Limited — Luxury Women's & Men's Wear</title>
+
+  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FAF8F5',
+            cream: '#F2EDE4',
+            obsidian: '#1A1918',
+            gold: '#B89B5E',
+            muted: '#6E685F',
+            borderline: '#E5E0D8',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          letterSpacing: {
+            luxe: '0.18em',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Minimal custom styling for scrollbar hiding, animations & image fallbacks */
+    body {
+      background-color: #FAF8F5;
+      color: #1A1918;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .img-zoom-wrap {
+      overflow: hidden;
+    }
+    .img-zoom-wrap img {
+      transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .img-zoom-wrap:hover img {
+      transform: scale(1.06);
+    }
+    .img-fallback-bg {
+      background: linear-gradient(135deg, #F2EDE4 0%, #E5E0D8 100%);
+    }
+  </style>
+</head>
+<body class="bg-ivory text-obsidian antialiased selection:bg-gold/25 selection:text-obsidian">
+
+  <!-- 1. Top Announcement Bar -->
+  <div class="bg-obsidian text-ivory text-[11px] tracking-[0.14em] uppercase py-2.5 px-4 text-center border-b border-white/10">
+    <p class="font-light">
+      Complimentary Pan-India Shipping Above ₹1,999
+      <span class="mx-2 text-gold hidden sm:inline">|</span>
+      <span class="hidden sm:inline">20 Unique Curated Styles &bull; ₹300 – ₹6,000</span>
+    </p>
+  </div>
+
+  <!-- 2. Sticky Navigation Header -->
+  <header class="sticky top-0 z-40 bg-ivory/95 backdrop-blur-md border-b border-borderline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-16 sm:h-20 flex items-center justify-between">
+      <!-- Desktop Left Nav -->
+      <nav class="hidden lg:flex items-center space-x-8 text-[11px] font-medium tracking-luxe uppercase">
+        <a href="#collections" class="hover:text-gold transition-colors">Collections</a>
+        <button onclick="filterAndScroll('Women')" class="uppercase hover:text-gold transition-colors">Women</button>
+        <button onclick="filterAndScroll('Men')" class="uppercase hover:text-gold transition-colors">Men</button>
+      </nav>
+
+      <!-- Mobile Menu Toggle -->
+      <button onclick="toggleMobileMenu()" class="lg:hidden p-2 -ml-2 text-obsidian hover:text-gold" aria-label="Open menu">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+        </svg>
+      </button>
+
+      <!-- Centered Brand Wordmark -->
+      <a href="#" class="text-center group">
+        <span class="font-serif text-2xl sm:text-3xl tracking-[0.22em] font-medium text-obsidian block leading-none">KURMANADH</span>
+        <span class="text-[9px] tracking-[0.3em] uppercase text-muted block mt-1">Visakhapatnam</span>
+      </a>
+
+      <!-- Right Actions -->
+      <div class="flex items-center space-x-4 sm:space-x-6">
+        <a href="#contact" class="hidden sm:inline text-[11px] font-medium tracking-luxe uppercase hover:text-gold transition-colors">Showroom</a>
+        <button onclick="openCartDrawer()" class="relative flex items-center gap-2 text-[11px] font-medium tracking-luxe uppercase hover:text-gold transition-colors" aria-label="Open shopping bag">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007Z" />
+          </svg>
+          <span class="hidden sm:inline">Bag</span>
+          <span id="cart-count" class="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 text-[10px] bg-obsidian text-ivory rounded-full">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Nav -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-ivory border-t border-borderline px-6 py-5 space-y-4 text-xs tracking-luxe uppercase">
+      <a href="#collections" onclick="toggleMobileMenu()" class="block hover:text-gold">All 20 Collections</a>
+      <button onclick="filterAndScroll('Women'); toggleMobileMenu();" class="block uppercase hover:text-gold">Women's Wear (10)</button>
+      <button onclick="filterAndScroll('Men'); toggleMobileMenu();" class="block uppercase hover:text-gold">Men's Wear (10)</button>
+      <a href="#story" onclick="toggleMobileMenu()" class="block hover:text-gold">Our Craft</a>
+      <a href="#contact" onclick="toggleMobileMenu()" class="block hover:text-gold">Showroom & Contact</a>
+    </div>
+  </header>
+
+  <!-- 3. Editorial Hero Section -->
+  <section class="relative min-h-[78vh] sm:min-h-[84vh] flex items-center justify-center text-center text-ivory overflow-hidden bg-obsidian">
+    <img
+      src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1800&q=85"
+      alt="KURMANADH Editorial Luxury Fashion"
+      class="absolute inset-0 w-full h-full object-cover object-center opacity-55"
+      onerror="this.style.opacity='0'"
+    />
+    <div class="absolute inset-0 bg-gradient-to-b from-obsidian/50 via-obsidian/40 to-obsidian/80"></div>
+
+    <div class="relative z-10 max-w-3xl mx-auto px-6 py-16">
+      <p class="text-[11px] sm:text-xs tracking-[0.35em] uppercase text-gold font-medium mb-5">
+        20 Unique Curated Styles &bull; ₹300 to ₹6,000
+      </p>
+      <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-normal leading-[1.08] tracking-wide mb-6">
+        Timeless Elegance.<br />
+        <span class="italic font-light text-ivory/95">Accessible Luxury.</span>
+      </h1>
+      <p class="max-w-xl mx-auto text-sm sm:text-base font-light text-ivory/85 leading-relaxed mb-10">
+        Explore 20 one-of-a-kind silhouettes for women and men crafted for modern Indian wardrobes. Designed in Visakhapatnam by Kurmanadh Enterprises.
+      </p>
+      <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-normal leading-[1.08] tracking-wide mb-6">
+        Timeless Elegance.<br />
+        <span class="italic font-light text-ivory/95">Accessible Luxury.</span>
+      </h1>
+      <p class="max-w-xl mx-auto text-sm sm:text-base font-light text-ivory/85 leading-relaxed mb-10">
+        Explore 100 distinct silhouettes for women and men crafted for modern Indian wardrobes. Designed in Visakhapatnam by Kurmanadh Enterprises.
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <a href="#collections" class="px-9 py-3.5 bg-ivory text-obsidian text-[11px] font-medium tracking-luxe uppercase hover:bg-gold hover:text-ivory transition-colors">
+          Explore Collection
+        </a>
+        <a href="#contact" class="px-9 py-3.5 border border-ivory/60 text-ivory text-[11px] font-medium tracking-luxe uppercase hover:bg-ivory hover:text-obsidian transition-colors">
+          Visit Showroom
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Brand Pillars Strip -->
+  <section class="border-b border-borderline bg-cream/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-8 grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+      <div>
+        <p class="font-serif text-lg text-obsidian">GST Registered</p>
+        <p class="text-[11px] text-muted tracking-wider uppercase mt-1">37AANCK0934F1ZH</p>
+      </div>
+      <div>
+        <p class="font-serif text-lg text-obsidian">Direct Pricing</p>
+        <p class="text-[11px] text-muted tracking-wider uppercase mt-1">Inclusive of GST</p>
+      </div>
+      <div>
+        <p class="font-serif text-lg text-obsidian">Pan-India Delivery</p>
+        <p class="text-[11px] text-muted tracking-wider uppercase mt-1">Free Above ₹1,999</p>
+      </div>
+      <div>
+        <p class="font-serif text-lg text-obsidian">20 Unique Pieces</p>
+        <p class="text-[11px] text-muted tracking-wider uppercase mt-1">₹300 – ₹6,000 Range</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Curated Price-Tier Showcase -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pt-16 pb-6">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-3">
+      <div>
+        <p class="text-[10px] tracking-[0.3em] uppercase text-gold font-medium mb-1">Shop by Budget</p>
+        <h2 class="font-serif text-2xl sm:text-4xl font-normal text-obsidian">Curated Price Tiers</h2>
+      </div>
+      <p class="text-xs text-muted">Every piece priced transparently between ₹300 and ₹6,000 (incl. GST).</p>
+    </div>
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <button onclick="applyPriceTier('300-999')" class="group text-left p-5 sm:p-6 bg-cream/70 hover:bg-obsidian hover:text-ivory border border-borderline transition-all duration-300">
+        <p class="text-[10px] tracking-luxe uppercase text-gold mb-2">Tier 01</p>
+        <p class="font-serif text-xl sm:text-2xl mb-1">₹300 – ₹999</p>
+        <p class="text-xs text-muted group-hover:text-ivory/75">Accessible Essentials</p>
+      </button>
+      <button onclick="applyPriceTier('1000-2499')" class="group text-left p-5 sm:p-6 bg-cream/70 hover:bg-obsidian hover:text-ivory border border-borderline transition-all duration-300">
+        <p class="text-[10px] tracking-luxe uppercase text-gold mb-2">Tier 02</p>
+        <p class="font-serif text-xl sm:text-2xl mb-1">₹1,000 – ₹2,499</p>
+        <p class="text-xs text-muted group-hover:text-ivory/75">Everyday Luxury</p>
+      </button>
+      <button onclick="applyPriceTier('2500-4499')" class="group text-left p-5 sm:p-6 bg-cream/70 hover:bg-obsidian hover:text-ivory border border-borderline transition-all duration-300">
+        <p class="text-[10px] tracking-luxe uppercase text-gold mb-2">Tier 03</p>
+        <p class="font-serif text-xl sm:text-2xl mb-1">₹2,500 – ₹4,499</p>
+        <p class="text-xs text-muted group-hover:text-ivory/75">Signature Edit</p>
+      </button>
+      <button onclick="applyPriceTier('4500-6000')" class="group text-left p-5 sm:p-6 bg-cream/70 hover:bg-obsidian hover:text-ivory border border-borderline transition-all duration-300">
+        <p class="text-[10px] tracking-luxe uppercase text-gold mb-2">Tier 04</p>
+        <p class="font-serif text-xl sm:text-2xl mb-1">₹4,500 – ₹6,000</p>
+        <p class="text-xs text-muted group-hover:text-ivory/75">Festive & Couture</p>
+      </button>
+    </div>
+  </section>
+
+  <!-- 4. Category Showcase (Women's Wear / Men's Wear) -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-12 lg:py-16">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+      <div onclick="filterAndScroll('Women')" class="group relative aspect-[4/5] sm:aspect-[5/4] overflow-hidden cursor-pointer border border-borderline img-fallback-bg">
+        <img
+          src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=1000&q=80"
+          alt="Women's Wear Collection"
+          class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+          onerror="this.style.opacity='0'"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-obsidian/75 via-obsidian/20 to-transparent"></div>
+        <div class="absolute bottom-8 left-8 right-8 text-ivory">
+          <p class="text-[10px] tracking-[0.3em] uppercase text-gold mb-2">10 Unique Styles</p>
+          <h3 class="font-serif text-3xl sm:text-4xl mb-3">Women's Wear</h3>
+          <span class="inline-block text-[11px] tracking-luxe uppercase border-b border-ivory/70 pb-1 group-hover:border-gold group-hover:text-gold transition-colors">Shop Women &rarr;</span>
+        </div>
+      </div>
+
+      <div onclick="filterAndScroll('Men')" class="group relative aspect-[4/5] sm:aspect-[5/4] overflow-hidden cursor-pointer border border-borderline img-fallback-bg">
+        <img
+          src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=1000&q=80"
+          alt="Men's Wear Collection"
+          class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+          onerror="this.style.opacity='0'"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-obsidian/75 via-obsidian/20 to-transparent"></div>
+        <div class="absolute bottom-8 left-8 right-8 text-ivory">
+          <p class="text-[10px] tracking-[0.3em] uppercase text-gold mb-2">10 Unique Styles</p>
+          <h3 class="font-serif text-3xl sm:text-4xl mb-3">Men's Wear</h3>
+          <span class="inline-block text-[11px] tracking-luxe uppercase border-b border-ivory/70 pb-1 group-hover:border-gold group-hover:text-gold transition-colors">Shop Men &rarr;</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Interactive Product Catalog -->
+  <section id="collections" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-14 lg:py-20 border-t border-borderline">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-4">
+      <div>
+        <p class="text-[10px] tracking-[0.3em] uppercase text-gold font-medium mb-2">One-of-a-Kind Edit</p>
+        <h2 class="font-serif text-3xl sm:text-5xl font-normal text-obsidian">20 Unique Styles</h2>
+      </div>
+      <div class="inline-flex items-center px-3.5 py-1.5 bg-cream border border-borderline text-[11px] tracking-wider uppercase text-obsidian">
+        <span id="product-count-badge">Showing 20 of 20 Products</span>
+      </div>
+    </div>
+
+    <!-- Category Filter Pills -->
+    <div id="filter-tabs" class="flex items-center gap-6 overflow-x-auto no-scrollbar pb-2 border-b border-borderline mb-6">
+      <button data-filter="All" class="filter-tab text-[11px] tracking-luxe uppercase whitespace-nowrap pb-2 border-b-2 border-obsidian text-obsidian font-medium transition-colors">
+        All (20)
+      </button>
+      <button data-filter="Women" class="filter-tab text-[11px] tracking-luxe uppercase whitespace-nowrap pb-2 border-b-2 border-transparent text-muted hover:text-obsidian transition-colors">
+        Women (10)
+      </button>
+      <button data-filter="Men" class="filter-tab text-[11px] tracking-luxe uppercase whitespace-nowrap pb-2 border-b-2 border-transparent text-muted hover:text-obsidian transition-colors">
+        Men (10)
+      </button>
+      <button data-filter="Women" class="filter-tab text-[11px] tracking-luxe uppercase whitespace-nowrap pb-2 border-b-2 border-transparent text-muted hover:text-obsidian transition-colors">
+        Women (50)
+      </button>
+      <button data-filter="Men" class="filter-tab text-[11px] tracking-luxe uppercase whitespace-nowrap pb-2 border-b-2 border-transparent text-muted hover:text-obsidian transition-colors">
+        Men (50)
+      </button>
+      <button data-filter="Ethnic" class="filter-tab text-[11px] tracking-luxe uppercase whitespace-nowrap pb-2 border-b-2 border-transparent text-muted hover:text-obsidian transition-colors">
+        Ethnic
+      </button>
+      <button data-filter="Western" class="filter-tab text-[11px] tracking-luxe uppercase whitespace-nowrap pb-2 border-b-2 border-transparent text-muted hover:text-obsidian transition-colors">
+        Western
+      </button>
+      <button data-filter="Festive" class="filter-tab text-[11px] tracking-luxe uppercase whitespace-nowrap pb-2 border-b-2 border-transparent text-muted hover:text-obsidian transition-colors">
+        Festive
+      </button>
+      <button data-filter="Essentials" class="filter-tab text-[11px] tracking-luxe uppercase whitespace-nowrap pb-2 border-b-2 border-transparent text-muted hover:text-obsidian transition-colors">
+        Essentials
+      </button>
+    </div>
+
+    <!-- Advanced Filter & Sort Toolbar -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4 mb-10 p-4 bg-cream/60 border border-borderline items-end">
+      <!-- Sub-category Dropdown -->
+      <div class="lg:col-span-3">
+        <label class="block text-[10px] tracking-luxe uppercase text-muted mb-1.5">Sub-Category</label>
+        <select id="subcategory-filter" class="w-full bg-ivory border border-borderline px-3 py-2 text-xs text-obsidian outline-none focus:border-obsidian">
+          <option value="All">All Sub-Categories</option>
+        </select>
+      </div>
+
+      <!-- Price Range Filter -->
+      <div class="lg:col-span-3">
+        <label class="block text-[10px] tracking-luxe uppercase text-muted mb-1.5">Price Range</label>
+        <select id="price-range-filter" class="w-full bg-ivory border border-borderline px-3 py-2 text-xs text-obsidian outline-none focus:border-obsidian">
+          <option value="all">All Prices (₹300 – ₹6,000)</option>
+          <option value="300-999">₹300 – ₹999 (Essentials)</option>
+          <option value="1000-2499">₹1,000 – ₹2,499 (Everyday)</option>
+          <option value="2500-4499">₹2,500 – ₹4,499 (Signature)</option>
+          <option value="4500-6000">₹4,500 – ₹6,000 (Festive)</option>
+        </select>
+      </div>
+
+      <!-- Max Price Slider -->
+      <div class="lg:col-span-3">
+        <div class="flex justify-between items-center mb-1.5">
+          <label for="max-price-slider" class="text-[10px] tracking-luxe uppercase text-muted">Max Price</label>
+          <span id="max-price-label" class="text-xs font-medium text-obsidian">₹6,000</span>
+        </div>
+        <input id="max-price-slider" type="range" min="300" max="6000" step="100" value="6000" class="w-full accent-[#B89B5E] cursor-pointer" />
+      </div>
+
+      <!-- Sort Dropdown -->
+      <div class="lg:col-span-3">
+        <label class="block text-[10px] tracking-luxe uppercase text-muted mb-1.5">Sort By</label>
+        <select id="sort-filter" class="w-full bg-ivory border border-borderline px-3 py-2 text-xs text-obsidian outline-none focus:border-obsidian">
+          <option value="featured">Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="name-asc">Name: A–Z</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10">
+      <!-- Populated dynamically via JS -->
+    </div>
+
+    <!-- Pagination / Load More Controls -->
+    <div class="mt-14 text-center space-y-4">
+      <p id="pagination-status" class="text-xs text-muted tracking-wider uppercase"></p>
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <button id="load-more-btn" class="px-9 py-3.5 bg-obsidian text-ivory text-[11px] tracking-luxe uppercase hover:bg-gold transition-colors">
+          Load More (20)
+        </button>
+        <button id="show-all-btn" class="px-9 py-3.5 border border-obsidian text-obsidian text-[11px] tracking-luxe uppercase hover:bg-obsidian hover:text-ivory transition-colors">
+          Show All 20
+        </button>
+        <button id="reset-filters-btn" class="hidden px-7 py-3.5 border border-borderline text-muted text-[11px] tracking-luxe uppercase hover:border-obsidian hover:text-obsidian transition-colors">
+          Reset Filters
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Brand Story & Craftsmanship Section -->
+  <section id="story" class="bg-cream/60 border-y border-borderline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-16 lg:py-24 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+      <div class="aspect-[4/5] border border-borderline img-fallback-bg overflow-hidden">
+        <img
+          src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=1000&q=80"
+          alt="Craftsmanship at Kurmanadh"
+          class="w-full h-full object-cover"
+          onerror="this.style.opacity='0'"
+        />
+      </div>
+      <div>
+        <p class="text-[10px] tracking-[0.3em] uppercase text-gold font-medium mb-3">Our Heritage</p>
+        <h2 class="font-serif text-3xl sm:text-5xl text-obsidian leading-tight mb-6">
+          Refined Indian Tailoring,<br />Honest Value.
+        </h2>
+        <p class="text-sm sm:text-base text-muted font-light leading-relaxed mb-6">
+          Founded by <strong class="font-medium text-obsidian">Kurmanadh Enterprises Private Limited</strong> in Visakhapatnam, our house bridges artisanal textiles with contemporary minimalist silhouettes. Every garment—from a ₹300 everyday essential to a ₹6,000 festive ensemble—undergoes careful fabric inspection and finishing.
+        </p>
+        <div class="grid grid-cols-2 gap-6 pt-4 border-t border-borderline text-xs">
+          <div>
+            <p class="font-serif text-xl text-obsidian mb-1">Natural Fabrics</p>
+            <p class="text-muted">Handloom cotton, pure linen, mulberry silk blends, and breathable mulmul.</p>
+          </div>
+          <div>
+            <p class="font-serif text-xl text-obsidian mb-1">Transparent Pricing</p>
+            <p class="text-muted">No hidden markups. Every price listed is inclusive of applicable GST.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Showroom & Contact Section -->
+  <section id="contact" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-16 lg:py-24">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+      <div class="lg:col-span-5 space-y-6">
+        <div>
+          <p class="text-[10px] tracking-[0.3em] uppercase text-gold font-medium mb-2">Visit or Connect</p>
+          <h2 class="font-serif text-3xl sm:text-5xl text-obsidian">Showroom & Concierge</h2>
+        </div>
+
+        <div class="space-y-5 text-sm border-t border-borderline pt-6">
+          <div>
+            <p class="text-[10px] tracking-luxe uppercase text-muted mb-1">Registered Entity</p>
+            <p class="text-obsidian font-medium">Kurmanadh Enterprises Private Limited</p>
+            <p class="text-xs text-muted mt-0.5">GSTIN: <span class="font-mono text-obsidian">37AANCK0934F1ZH</span> &bull; Regular (Valid from 30/07/2026)</p>
+          </div>
+
+          <div>
+            <p class="text-[10px] tracking-luxe uppercase text-muted mb-1">Principal Place of Business</p>
+            <p class="text-obsidian leading-relaxed">
+              No. 61A/1/2/4, Old Karasa,<br />
+              Near Bharat Petrol Bunk, Marripalem,<br />
+              Visakhapatnam, Andhra Pradesh – 530018
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <p class="text-[10px] tracking-luxe uppercase text-muted mb-1">Phone / WhatsApp</p>
+              <a href="tel:+918522901506" class="text-obsidian font-medium hover:text-gold transition-colors">+91 85229 01506</a>
+            </div>
+            <div>
+              <p class="text-[10px] tracking-luxe uppercase text-muted mb-1">Email</p>
+              <a href="mailto:leeladhara06@gmail.com" class="text-obsidian font-medium hover:text-gold transition-colors break-all">leeladhara06@gmail.com</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Concierge Inquiry Form -->
+      <div class="lg:col-span-7 bg-cream/60 border border-borderline p-7 sm:p-10">
+        <h3 class="font-serif text-2xl sm:text-3xl text-obsidian mb-2">Book a Styling Visit or Bulk Inquiry</h3>
+        <p class="text-xs text-muted mb-6">Leave your details and our Visakhapatnam concierge will reach out within 24 hours.</p>
+        <form id="inquiry-form" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <input type="text" required placeholder="Full Name" class="w-full bg-ivory border border-borderline px-4 py-3 text-xs text-obsidian outline-none focus:border-obsidian" />
+            <input type="tel" required placeholder="Phone Number" class="w-full bg-ivory border border-borderline px-4 py-3 text-xs text-obsidian outline-none focus:border-obsidian" />
+          </div>
+          <input type="email" required placeholder="Email Address" class="w-full bg-ivory border border-borderline px-4 py-3 text-xs text-obsidian outline-none focus:border-obsidian" />
+          <textarea rows="3" required placeholder="Tell us what you're looking for (e.g., wedding styling, bulk order, showroom visit)..." class="w-full bg-ivory border border-borderline px-4 py-3 text-xs text-obsidian outline-none focus:border-obsidian"></textarea>
+          <button type="submit" class="w-full sm:w-auto px-9 py-3.5 bg-obsidian text-ivory text-[11px] tracking-luxe uppercase hover:bg-gold transition-colors">
+            Send Inquiry
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Footer -->
+  <footer class="bg-obsidian text-ivory border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-14 grid grid-cols-1 md:grid-cols-4 gap-10">
+      <div class="md:col-span-2 space-y-4">
+        <p class="font-serif text-3xl tracking-[0.22em]">KURMANADH</p>
+        <p class="text-xs text-ivory/70 max-w-sm leading-relaxed">
+          Contemporary and ethnic women's & men's wear curated for effortless elegance, priced honestly between ₹300 and ₹6,000.
+        </p>
+        <div class="pt-2 text-[11px] text-ivory/60 space-y-1">
+          <p class="text-ivory/85 font-medium">Kurmanadh Enterprises Private Limited</p>
+          <p>GSTIN: <span class="font-mono text-gold">37AANCK0934F1ZH</span></p>
+          <p class="text-[10px] text-ivory/50">Regular &bull; Valid from 30/07/2026</p>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="text-[10px] tracking-luxe uppercase text-gold mb-4">Collections</h4>
+        <ul class="space-y-2.5 text-xs text-ivory/75">
+          <li><button onclick="filterAndScroll('All')" class="hover:text-gold transition-colors">All 20 Styles</button></li>
+          <li><button onclick="filterAndScroll('Women')" class="hover:text-gold transition-colors">Women's Wear (10)</button></li>
+          <li><button onclick="filterAndScroll('Men')" class="hover:text-gold transition-colors">Men's Wear (10)</button></li>
+          <li><button onclick="filterAndScroll('Ethnic')" class="hover:text-gold transition-colors">Ethnic & Festive</button></li>
+          <li><button onclick="filterAndScroll('Essentials')" class="hover:text-gold transition-colors">Essentials (₹300+)</button></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="text-[10px] tracking-luxe uppercase text-gold mb-4">Contact</h4>
+        <ul class="space-y-2.5 text-xs text-ivory/75">
+          <li>No. 61A/1/2/4, Old Karasa, Marripalem</li>
+          <li>Visakhapatnam, AP – 530018</li>
+          <li><a href="tel:+918522901506" class="hover:text-gold">+91 85229 01506</a></li>
+          <li><a href="mailto:leeladhara06@gmail.com" class="hover:text-gold">leeladhara06@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-white/10 py-5 text-center text-[10px] tracking-wider uppercase text-ivory/50">
+      &copy; 2026 Kurmanadh Enterprises Private Limited. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- 9. Product Quick-View Modal -->
+  <div id="quickview-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-obsidian/70 backdrop-blur-sm">
+    <div class="bg-ivory w-full max-w-3xl max-h-[90vh] overflow-y-auto grid grid-cols-1 md:grid-cols-2 border border-borderline relative shadow-2xl">
+      <button onclick="closeQuickView()" class="absolute top-4 right-4 z-10 w-8 h-8 flex items-center justify-center bg-ivory/90 border border-borderline text-obsidian hover:bg-obsidian hover:text-ivory transition-colors" aria-label="Close quick view">
+        &times;
+      </button>
+
+      <div class="aspect-[3/4] md:aspect-auto img-fallback-bg border-b md:border-b-0 md:border-r border-borderline">
+        <img id="qv-image" src="" alt="" class="w-full h-full object-cover object-top" onerror="this.style.opacity='0'" />
+      </div>
+
+      <div class="p-7 sm:p-8 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <p id="qv-category" class="text-[10px] tracking-[0.25em] uppercase text-gold font-medium"></p>
+            <p id="qv-sku" class="text-[10px] font-mono text-muted"></p>
+          </div>
+          <h3 id="qv-title" class="font-serif text-2xl sm:text-3xl text-obsidian mb-2"></h3>
+          <p id="qv-price" class="text-base font-medium text-obsidian mb-4"></p>
+          <p id="qv-desc" class="text-xs sm:text-sm text-muted font-light leading-relaxed mb-4"></p>
+          <div class="flex items-center gap-2 mb-4 text-xs text-obsidian">
+            <span class="text-[10px] tracking-luxe uppercase text-muted">Color:</span>
+            <span id="qv-color-swatch" class="w-3.5 h-3.5 rounded-full border border-borderline inline-block"></span>
+            <span id="qv-color-name" class="font-medium"></span>
+          </div>
+          <p class="text-[11px] text-obsidian mb-5 border-l-2 border-gold pl-3">
+            <span class="uppercase tracking-wider text-muted block text-[10px]">Fabric & Craft</span>
+            <span id="qv-fabric"></span>
+          </p>
+
+          <div class="mb-6">
+            <p class="text-[10px] tracking-luxe uppercase text-muted mb-2">Select Size</p>
+            <div id="qv-sizes" class="flex flex-wrap gap-2"></div>
+          </div>
+        </div>
+
+        <button onclick="addCurrentQvToBag()" class="w-full py-3.5 bg-obsidian text-ivory text-[11px] tracking-luxe uppercase hover:bg-gold transition-colors">
+          Add to Bag
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 10. Slide-Over Shopping Bag Drawer -->
+  <div id="cart-drawer" class="hidden fixed inset-0 z-50 flex justify-end bg-obsidian/60 backdrop-blur-sm">
+    <div class="bg-ivory w-full max-w-md h-full flex flex-col border-l border-borderline shadow-2xl">
+      <!-- Drawer Header -->
+      <div class="flex items-center justify-between px-6 py-5 border-b border-borderline">
+        <div>
+          <h3 class="font-serif text-2xl text-obsidian">Shopping Bag</h3>
+          <p class="text-[10px] tracking-luxe uppercase text-muted">Free Shipping Above ₹1,999</p>
+        </div>
+        <button onclick="closeCartDrawer()" class="w-8 h-8 flex items-center justify-center border border-borderline text-obsidian hover:bg-obsidian hover:text-ivory transition-colors" aria-label="Close bag">
+          &times;
+        </button>
+      </div>
+
+      <!-- Bag Items -->
+      <div id="cart-items" class="flex-1 overflow-y-auto px-6">
+        <p class="text-xs text-muted text-center py-10">Your shopping bag is currently empty.</p>
+      </div>
+
+      <!-- Drawer Footer -->
+      <div class="border-t border-borderline px-6 py-5 bg-cream/40 space-y-4">
+        <div class="flex items-center justify-between">
+          <span class="text-xs tracking-luxe uppercase text-muted">Estimated Total (incl. GST)</span>
+          <span id="cart-subtotal" class="font-serif text-2xl text-obsidian">₹0</span>
+        </div>
+        <button onclick="placeOrderViaWhatsApp()" class="w-full py-3.5 bg-obsidian text-ivory text-[11px] tracking-luxe uppercase hover:bg-gold transition-colors">
+          Order via WhatsApp
+        </button>
+        <button onclick="copyOrderSummary()" class="w-full py-2.5 border border-obsidian text-obsidian text-[10px] tracking-luxe uppercase hover:bg-obsidian hover:text-ivory transition-colors">
+          Copy Order Summary
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 bg-obsidian text-ivory px-5 py-3 text-xs tracking-wider uppercase border border-gold/40 shadow-lg opacity-0 translate-y-4 pointer-events-none transition-all duration-300">
+    <span id="toast-message">Added to bag</span>
+  </div>
+
+  <!-- JavaScript Application Logic -->
+  <script>
+    // --- 20 Completely Unique Products (10 Women's + 10 Men's, each with its own unique image) ---
+    const UNIQUE_PRODUCTS_DATA = [
+      // WOMEN (10 Unique Styles)
+      ['Kanchipuram Silk-Blend Saree', 'Women', 'Sarees', 5950, ['Women','Ethnic','Festive'], 'Zari-Bordered Silk Blend', 'Royal Maroon', '#6B242B', ['Free Size'], 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=800&q=80'],
+      ['Pleated Satin Evening Gown', 'Women', 'Dresses & Gowns', 4950, ['Women','Western','Festive'], 'Fluid Luxe Matte Satin', 'Obsidian', '#1B1A19', ['XS','S','M','L','XL'], 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=80'],
+      ['Tailored Linen Blazer Co-ord', 'Women', 'Co-ords & Sets', 3890, ['Women','Western'], 'Structured Flax Linen Set', 'Cream', '#EFEAE0', ['XS','S','M','L'], 'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=800&q=80'],
+      ['Chikankari Hand-Embroidered Kurti', 'Women', 'Kurtis & Tunics', 2650, ['Women','Ethnic','Festive'], 'Pure Cotton with Lucknowi work', 'Ivory', '#F6F2E9', ['XS','S','M','L','XL','XXL'], 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80'],
+      ['High-Waist Tailored Wide Trouser', 'Women', 'Trousers & Palazzos', 2190, ['Women','Western'], 'Crisp Viscose Suiting Blend', 'Charcoal', '#343331', ['XS','S','M','L','XL'], 'https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=800&q=80'],
+      ['Pure Mulberry Silk Cami Top', 'Women', 'Tops & Blouses', 1950, ['Women','Western','Festive'], '100% Smooth Silk Charmeuse', 'Champagne', '#D7C49E', ['XS','S','M','L','XL'], 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=800&q=80'],
+      ['Pleated Linen Resort Palazzo', 'Women', 'Trousers & Palazzos', 1650, ['Women','Western','Ethnic'], 'Pure European Linen', 'Oatmeal', '#DCD2C1', ['XS','S','M','L','XL'], 'https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=800&q=80'],
+      ['Structured Poplin Shirt Dress', 'Women', 'Dresses & Gowns', 1390, ['Women','Western'], 'Crisp Organic Cotton Poplin', 'Ice Blue', '#D4E2ED', ['XS','S','M','L','XL'], 'https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?auto=format&fit=crop&w=800&q=80'],
+      ['Everyday Slub Cotton Kurti', 'Women', 'Kurtis & Tunics', 790, ['Women','Ethnic','Essentials'], 'Bio-washed Slub Cotton', 'Olive', '#5F664C', ['XS','S','M','L','XL','XXL'], 'https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&w=800&q=80'],
+      ['Essential Supima Crew Tee', 'Women', 'Tops & Blouses', 390, ['Women','Western','Essentials'], 'Bio-washed Combed Cotton', 'White', '#F9F9F9', ['XS','S','M','L','XL','XXL'], 'https://images.unsplash.com/photo-1554568218-0f1715e72254?auto=format&fit=crop&w=800&q=80'],
+
+      // MEN (10 Unique Styles)
+      ['Tailored Charcoal Wool Blazer', 'Men', 'Blazers & Jackets', 5750, ['Men','Western','Festive'], 'Merino Wool Blend, half-canvas', 'Charcoal', '#2E2D2B', ['S','M','L','XL'], 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80'],
+      ['Royal Embroidered Sherwani Set', 'Men', 'Kurtas & Sherwanis', 5990, ['Men','Ethnic','Festive'], 'Raw Silk Blend with tonal zardozi', 'Ivory Gold', '#EFE8D5', ['S','M','L','XL','XXL'], 'https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=800&q=80'],
+      ['Brocade Silk Nehru Jacket', 'Men', 'Co-ords & Nehru Jackets', 3490, ['Men','Ethnic','Festive'], 'Woven Silk Jacquard with lining', 'Antique Gold', '#B89B5E', ['S','M','L','XL','XXL'], 'https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=800&q=80'],
+      ['Selvedge Raw Straight Denim', 'Men', 'Denim & Joggers', 2750, ['Men','Western'], '13oz Stretch Selvedge Denim', 'Dark Indigo', '#233146', ['S','M','L','XL'], 'https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=800&q=80'],
+      ['Pure European Linen Shirt', 'Men', 'Shirts', 2450, ['Men','Western'], '100% Belgian Flax Linen', 'Ivory', '#F4F0E7', ['S','M','L','XL','XXL'], 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=800&q=80'],
+      ['Tailored Giza Cotton Formal Shirt', 'Men', 'Shirts', 1950, ['Men','Western'], 'Luxury Egyptian Giza Cotton', 'Crisp White', '#F8F8F8', ['S','M','L','XL','XXL'], 'https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=800&q=80'],
+      ['Tailored Stretch Cotton Chino', 'Men', 'Trousers & Chinos', 1850, ['Men','Western','Essentials'], 'Combed Cotton with 2% Elastane', 'Khaki', '#B9A587', ['S','M','L','XL','XXL'], 'https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=800&q=80'],
+      ['Mercerized Luxury Knit Polo', 'Men', 'T-Shirts & Polos', 1490, ['Men','Western'], 'Long-staple Mercerized Cotton', 'Obsidian', '#1D1C1B', ['S','M','L','XL','XXL'], 'https://images.unsplash.com/photo-1581655353564-df123a1eb820?auto=format&fit=crop&w=800&q=80'],
+      ['Stone-Wash Relaxed Fit Denim', 'Men', 'Denim & Joggers', 1150, ['Men','Western'], 'Classic Mid-weight Cotton Denim', 'Mid Blue', '#5A7391', ['S','M','L','XL'], 'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=800&q=80'],
+      ['Daily Core Crewneck Tee', 'Men', 'T-Shirts & Polos', 320, ['Men','Western','Essentials'], 'Lightweight Breathable Cotton', 'White', '#F7F7F7', ['S','M','L','XL','XXL'], 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80']
+    ];
+
+    function buildCatalog() {
+      return UNIQUE_PRODUCTS_DATA.map((item, idx) => {
+        const [name, gender, subCategory, price, tags, fabric, colorName, colorHex, sizes, image] = item;
+        const prefix = gender === 'Women' ? 'w' : 'm';
+        return {
+          id: `${prefix}-${String(idx + 1).padStart(3, '0')}`,
+          sku: `KRM-${prefix.toUpperCase()}-${String(idx + 1).padStart(3, '0')}`,
+          name,
+          category: gender,
+          subCategory,
+          tags,
+          price,
+          fabric,
+          colorName,
+          colorHex,
+          description: `Crafted for discerning wardrobes, this ${name.toLowerCase()} balances clean tailoring with enduring comfort. Part of the curated KURMANADH ${gender.toLowerCase()}'s collection.`,
+          sizes,
+          image
+        };
+      });
+    }
+
+    const PRODUCTS = buildCatalog(); // 20 completely unique products
+
+    // --- State ---
+    let activeFilter = 'All';
+    let activeSubCategory = 'All';
+    let activePriceRange = 'all';
+    let activeMaxPrice = 6000;
+    let activeSort = 'featured';
+    let visibleCount = 20;
+    const PAGE_STEP = 20;
+
+    let cart = [];
+    try {
+      cart = JSON.parse(localStorage.getItem('kurmanadh_bag') || '[]');
+    } catch (e) {
+      cart = [];
+    }
+    let currentQvProduct = null;
+    let selectedQvSize = null;
+
+    // Currency Formatter (INR)
+    const formatINR = (num) => '₹' + Number(num).toLocaleString('en-IN');
+
+    // Toast Utility
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+      }, 2800);
+    }
+
+    // Mobile Menu
+    window.toggleMobileMenu = function() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    };
+
+    // Populate Sub-Category dropdown
+    function populateSubCategories() {
+      const select = document.getElementById('subcategory-filter');
+      const relevant = activeFilter === 'All'
+        ? PRODUCTS
+        : PRODUCTS.filter(p => p.tags.includes(activeFilter));
+      const subs = [...new Set(relevant.map(p => p.subCategory))].sort();
+      const prev = activeSubCategory;
+      select.innerHTML = `<option value="All">All Sub-Categories</option>` +
+        subs.map(s => `<option value="${s}">${s}</option>`).join('');
+      if (subs.includes(prev)) {
+        select.value = prev;
+      } else {
+        activeSubCategory = 'All';
+        select.value = 'All';
+      }
+    }
+
+    function getFilteredProducts() {
+      let list = PRODUCTS.filter(p => {
+        if (activeFilter !== 'All' && !p.tags.includes(activeFilter)) return false;
+        if (activeSubCategory !== 'All' && p.subCategory !== activeSubCategory) return false;
+        if (p.price > activeMaxPrice) return false;
+        if (activePriceRange !== 'all') {
+          const [min, max] = activePriceRange.split('-').map(Number);
+          if (p.price < min || p.price > max) return false;
+        }
+        return true;
+      });
+
+      if (activeSort === 'price-asc') list.sort((a, b) => a.price - b.price);
+      else if (activeSort === 'price-desc') list.sort((a, b) => b.price - a.price);
+      else if (activeSort === 'name-asc') list.sort((a, b) => a.name.localeCompare(b.name));
+      return list;
+    }
+
+    // --- Render Product Grid ---
+    function renderProducts() {
+      const grid = document.getElementById('product-grid');
+      const filtered = getFilteredProducts();
+      const totalFiltered = filtered.length;
+      const toShow = filtered.slice(0, visibleCount);
+
+      document.getElementById('product-count-badge').textContent = `Showing ${toShow.length} of ${totalFiltered} Products`;
+      document.getElementById('pagination-status').textContent =
+        totalFiltered === 0
+          ? 'No products match the current filters.'
+          : `Displaying ${toShow.length} of ${totalFiltered} matching styles (Catalog Total: ${PRODUCTS.length})`;
+
+      const loadMoreBtn = document.getElementById('load-more-btn');
+      const showAllBtn = document.getElementById('show-all-btn');
+      const resetBtn = document.getElementById('reset-filters-btn');
+
+      if (toShow.length < totalFiltered) {
+        const remaining = totalFiltered - toShow.length;
+        loadMoreBtn.classList.remove('hidden');
+        loadMoreBtn.textContent = `Load More (${Math.min(PAGE_STEP, remaining)})`;
+        showAllBtn.classList.remove('hidden');
+        showAllBtn.textContent = `Show All ${totalFiltered}`;
+      } else {
+        loadMoreBtn.classList.add('hidden');
+        showAllBtn.classList.add('hidden');
+      }
+
+      const isFiltered = activeFilter !== 'All' || activeSubCategory !== 'All' || activePriceRange !== 'all' || activeMaxPrice < 6000 || activeSort !== 'featured';
+      resetBtn.classList.toggle('hidden', !isFiltered);
+
+      if (toShow.length === 0) {
+        grid.innerHTML = `<div class="col-span-full py-16 text-center border border-borderline bg-cream/40">
+          <p class="font-serif text-2xl text-obsidian mb-2">No matching styles found</p>
+          <p class="text-xs text-muted mb-5">Try widening your price slider or clearing a filter.</p>
+          <button onclick="resetAllFilters()" class="px-7 py-2.5 bg-obsidian text-ivory text-[11px] tracking-luxe uppercase hover:bg-gold transition-colors">Reset Filters</button>
+        </div>`;
+        return;
+      }
+
+      grid.innerHTML = toShow.map(p => `
+        <article class="group flex flex-col">
+          <div class="relative aspect-[3/4] img-zoom-wrap img-fallback-bg border border-borderline cursor-pointer mb-4" onclick="openQuickView('${p.id}')">
+            <img
+              src="${p.image}"
+              alt="${p.name}"
+              class="w-full h-full object-cover object-top"
+              loading="lazy"
+              onerror="this.onerror=null; this.src='https://placehold.co/600x800/F2EDE4/1A1918?text=${encodeURIComponent(p.subCategory)}';"
+            />
+            <span class="absolute top-2.5 left-2.5 bg-ivory/90 text-obsidian text-[9px] tracking-wider uppercase px-2 py-0.5 border border-borderline">
+              ${p.subCategory}
+            </span>
+            <div class="absolute inset-x-3 bottom-3 flex gap-2 opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition-all duration-300 translate-y-0 lg:translate-y-2 lg:group-hover:translate-y-0">
+              <button
+                onclick="event.stopPropagation(); quickAddToBag('${p.id}')"
+                class="flex-1 py-2.5 bg-obsidian/95 text-ivory text-[10px] tracking-luxe uppercase hover:bg-gold transition-colors"
+              >
+                Add to Bag
+              </button>
+              <button
+                onclick="event.stopPropagation(); openQuickView('${p.id}')"
+                class="px-3.5 py-2.5 bg-ivory/95 text-obsidian text-[10px] tracking-luxe uppercase hover:bg-obsidian hover:text-ivory transition-colors border border-borderline"
+              >
+                View
+              </button>
+            </div>
+          </div>
+          <div class="flex flex-col flex-1 justify-between">
+            <div>
+              <div class="flex items-center justify-between text-[10px] tracking-[0.18em] uppercase text-muted mb-1">
+                <span>${p.category}</span>
+                <span class="inline-flex items-center gap-1">
+                  <span class="w-2.5 h-2.5 rounded-full border border-borderline inline-block" style="background:${p.colorHex}"></span>
+                  ${p.colorName}
+                </span>
+              </div>
+              <h3 class="font-serif text-lg text-obsidian leading-snug cursor-pointer hover:text-gold transition-colors" onclick="openQuickView('${p.id}')">
+                ${p.name}
+              </h3>
+            </div>
+            <p class="text-xs font-medium tracking-wider text-obsidian mt-1.5">${formatINR(p.price)}</p>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // --- Filtering & Controls ---
+    document.querySelectorAll('.filter-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeFilter = btn.dataset.filter;
+        visibleCount = PAGE_STEP;
+        document.querySelectorAll('.filter-tab').forEach(b => {
+          b.classList.remove('border-obsidian', 'text-obsidian', 'font-medium');
+          b.classList.add('border-transparent', 'text-muted');
+        });
+        btn.classList.add('border-obsidian', 'text-obsidian', 'font-medium');
+        btn.classList.remove('border-transparent', 'text-muted');
+        populateSubCategories();
+        renderProducts();
+      });
+    });
+
+    document.getElementById('subcategory-filter').addEventListener('change', (e) => {
+      activeSubCategory = e.target.value;
+      visibleCount = PAGE_STEP;
+      renderProducts();
+    });
+
+    document.getElementById('price-range-filter').addEventListener('change', (e) => {
+      activePriceRange = e.target.value;
+      if (activePriceRange !== 'all') {
+        activeMaxPrice = 6000;
+        document.getElementById('max-price-slider').value = 6000;
+        document.getElementById('max-price-label').textContent = formatINR(6000);
+      }
+      visibleCount = PAGE_STEP;
+      renderProducts();
+    });
+
+    document.getElementById('max-price-slider').addEventListener('input', (e) => {
+      activeMaxPrice = Number(e.target.value);
+      document.getElementById('max-price-label').textContent = formatINR(activeMaxPrice);
+      activePriceRange = 'all';
+      document.getElementById('price-range-filter').value = 'all';
+      visibleCount = PAGE_STEP;
+      renderProducts();
+    });
+
+    document.getElementById('sort-filter').addEventListener('change', (e) => {
+      activeSort = e.target.value;
+      renderProducts();
+    });
+
+    document.getElementById('load-more-btn').addEventListener('click', () => {
+      visibleCount += PAGE_STEP;
+      renderProducts();
+    });
+
+    document.getElementById('show-all-btn').addEventListener('click', () => {
+      visibleCount = PRODUCTS.length;
+      renderProducts();
+    });
+
+    window.resetAllFilters = function() {
+      activeFilter = 'All';
+      activeSubCategory = 'All';
+      activePriceRange = 'all';
+      activeMaxPrice = 6000;
+      activeSort = 'featured';
+      visibleCount = PAGE_STEP;
+      document.getElementById('price-range-filter').value = 'all';
+      document.getElementById('max-price-slider').value = 6000;
+      document.getElementById('max-price-label').textContent = '₹6,000';
+      document.getElementById('sort-filter').value = 'featured';
+      const allTab = document.querySelector('.filter-tab[data-filter="All"]');
+      if (allTab) allTab.click();
+    };
+    document.getElementById('reset-filters-btn').addEventListener('click', resetAllFilters);
+
+    window.applyPriceTier = function(range) {
+      activePriceRange = range;
+      activeMaxPrice = 6000;
+      visibleCount = PAGE_STEP;
+      document.getElementById('price-range-filter').value = range;
+      document.getElementById('max-price-slider').value = 6000;
+      document.getElementById('max-price-label').textContent = '₹6,000';
+      renderProducts();
+      document.getElementById('collections').scrollIntoView({ behavior: 'smooth' });
+    };
+
+    window.filterAndScroll = function(filter) {
+      const targetTab = document.querySelector(`.filter-tab[data-filter="${filter}"]`);
+      if (targetTab) targetTab.click();
+      document.getElementById('collections').scrollIntoView({ behavior: 'smooth' });
+    };
+
+    // --- Quick View Modal ---
+    window.openQuickView = function(id) {
+      const p = PRODUCTS.find(x => x.id === id);
+      if (!p) return;
+      currentQvProduct = p;
+      selectedQvSize = p.sizes[0];
+
+      document.getElementById('qv-image').src = p.image;
+      document.getElementById('qv-image').style.opacity = '1';
+      document.getElementById('qv-category').textContent = `${p.category} • ${p.subCategory}`;
+      document.getElementById('qv-sku').textContent = `SKU: ${p.sku}`;
+      document.getElementById('qv-title').textContent = p.name;
+      document.getElementById('qv-price').textContent = `${formatINR(p.price)} (incl. GST)`;
+      document.getElementById('qv-desc').textContent = p.description;
+      document.getElementById('qv-fabric').textContent = p.fabric;
+      document.getElementById('qv-color-swatch').style.background = p.colorHex;
+      document.getElementById('qv-color-name').textContent = p.colorName;
+
+      const sizesWrap = document.getElementById('qv-sizes');
+      sizesWrap.innerHTML = p.sizes.map((s, idx) => `
+        <button
+          onclick="selectSize(this, '${s}')"
+          class="qv-size-btn px-4 py-2 text-[11px] uppercase tracking-wider border transition-colors ${idx === 0 ? 'border-obsidian bg-obsidian text-ivory' : 'border-borderline text-obsidian hover:border-obsidian'}"
+        >
+          ${s}
+        </button>
+      `).join('');
+
+      document.getElementById('quickview-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    };
+
+    window.closeQuickView = function() {
+      document.getElementById('quickview-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    };
+
+    window.selectSize = function(btn, size) {
+      selectedQvSize = size;
+      document.querySelectorAll('.qv-size-btn').forEach(b => {
+        b.classList.remove('border-obsidian', 'bg-obsidian', 'text-ivory');
+        b.classList.add('border-borderline', 'text-obsidian');
+      });
+      btn.classList.add('border-obsidian', 'bg-obsidian', 'text-ivory');
+      btn.classList.remove('border-borderline', 'text-obsidian');
+    };
+
+    window.addCurrentQvToBag = function() {
+      if (!currentQvProduct) return;
+      const size = selectedQvSize || currentQvProduct.sizes[0];
+      const existing = cart.find(item => item.id === currentQvProduct.id && item.size === size);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          id: currentQvProduct.id,
+          name: currentQvProduct.name,
+          price: currentQvProduct.price,
+          image: currentQvProduct.image,
+          size,
+          qty: 1
+        });
+      }
+      saveAndRenderCart();
+      closeQuickView();
+      openCartDrawer();
+      showToast(`${currentQvProduct.name} added to bag`);
+    };
+
+    // --- Cart Drawer Helpers ---
+    window.openCartDrawer = function() {
+      document.getElementById('cart-drawer').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    };
+
+    window.closeCartDrawer = function() {
+      document.getElementById('cart-drawer').classList.add('hidden');
+      document.body.style.overflow = '';
+    };
+
+    window.quickAddToBag = function(id) {
+      const p = PRODUCTS.find(x => x.id === id);
+      if (!p) return;
+      const size = p.sizes[0];
+      const existing = cart.find(item => item.id === id && item.size === size);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id: p.id, name: p.name, price: p.price, image: p.image, size, qty: 1 });
+      }
+      saveAndRenderCart();
+      showToast(`${p.name} added to bag`);
+    };
+
+    window.updateCartQty = function(index, delta) {
+      if (!cart[index]) return;
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      saveAndRenderCart();
+    };
+
+    window.removeFromCart = function(index) {
+      cart.splice(index, 1);
+      saveAndRenderCart();
+    };
+
+    function buildOrderSummaryText() {
+      const lines = cart.map((item, idx) => `${idx + 1}. ${item.name} (${item.size}) x${item.qty} - ${formatINR(item.price * item.qty)}`);
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      return `Hello KURMANADH (Kurmanadh Enterprises Pvt. Ltd.),\nGSTIN: 37AANCK0934F1ZH\n\nI would like to place an order / inquire about:\n${lines.join('\n')}\n\nEstimated Total (incl. GST): ${formatINR(subtotal)}\n\nPlease confirm availability and delivery details.`;
+    }
+
+    window.placeOrderViaWhatsApp = function() {
+      if (cart.length === 0) {
+        showToast('Your shopping bag is empty');
+        return;
+      }
+      const text = encodeURIComponent(buildOrderSummaryText());
+      window.open(`https://wa.me/918522901506?text=${text}`, '_blank');
+    };
+
+    window.copyOrderSummary = function() {
+      if (cart.length === 0) {
+        showToast('Your shopping bag is empty');
+        return;
+      }
+      const text = buildOrderSummaryText();
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('Order summary copied to clipboard');
+    };
+
+    function saveAndRenderCart() {
+      try {
+        localStorage.setItem('kurmanadh_bag', JSON.stringify(cart));
+      } catch (e) {
+        // Ignore storage errors
+      }
+
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      document.getElementById('cart-count').textContent = totalQty;
+      document.getElementById('cart-subtotal').textContent = formatINR(subtotal);
+
+      const itemsContainer = document.getElementById('cart-items');
+      if (cart.length === 0) {
+        itemsContainer.innerHTML = `<p class="text-xs text-muted text-center py-10">Your shopping bag is currently empty.</p>`;
+        return;
+      }
+
+      itemsContainer.innerHTML = cart.map((item, idx) => `
+        <div class="flex gap-4 py-4 border-b border-borderline">
+          <img src="${item.image}" alt="${item.name}" class="w-16 h-20 object-cover border border-borderline" onerror="this.style.opacity='0'" />
+          <div class="flex-1 min-w-0">
+            <h4 class="font-serif text-sm text-obsidian truncate">${item.name}</h4>
+            <p class="text-[10px] uppercase tracking-wider text-muted mt-0.5">Size: ${item.size}</p>
+            <p class="text-xs font-medium text-obsidian mt-1">${formatINR(item.price)}</p>
+            <div class="flex items-center gap-3 mt-2">
+              <div class="inline-flex items-center border border-borderline">
+                <button onclick="updateCartQty(${idx}, -1)" class="px-2 py-0.5 text-xs hover:bg-cream">-</button>
+                <span class="px-2 py-0.5 text-xs">${item.qty}</span>
+                <button onclick="updateCartQty(${idx}, 1)" class="px-2 py-0.5 text-xs hover:bg-cream">+</button>
+              </div>
+              <button onclick="removeFromCart(${idx})" class="text-[10px] uppercase tracking-wider text-muted hover:text-obsidian underline">Remove</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Concierge Inquiry Form
+    document.getElementById('inquiry-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      e.target.reset();
+      showToast('Thank you! Our concierge will contact you shortly.');
+    });
+
+    // --- Initialize ---
+    populateSubCategories();
+    renderProducts();
+    saveAndRenderCart();
+  </script>
+</body>
+</html>
